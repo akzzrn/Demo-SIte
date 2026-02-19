@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George The Plumber – 24/7 Emergency Plumber in Nottingham</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1F3C;
+    --red: #C8102E;
+    --red-dark: #a50d25;
+    --yellow: #F5B800;
+    --white: #ffffff;
+    --off-white: #F8F8F8;
+    --light-grey: #EFEFEF;
+    --text: #1a1a2e;
+    --text-muted: #5a6070;
+    --font-display: 'Barlow Condensed', sans-serif;
+    --font-body: 'Barlow', sans-serif;
+    --radius: 6px;
+    --shadow: 0 2px 16px rgba(0,0,0,0.10);
+    --shadow-md: 0 4px 24px rgba(0,0,0,0.13);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* ===== STICKY NAV ===== */
+  .topbar {
+    background: var(--navy);
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  .topbar-logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .topbar-logo span { color: var(--yellow); }
+  .topbar-phone {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red);
+    color: var(--white);
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    transition: background 0.2s;
+  }
+  .topbar-phone:hover { background: var(--red-dark); }
+  .topbar-phone svg { flex-shrink: 0; }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: var(--navy);
+    color: var(--white);
+    padding: 60px 20px 70px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.018) 40px,
+      rgba(255,255,255,0.018) 80px
+    );
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--red);
+    color: var(--white);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 50px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 7vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .hero h1 span { color: var(--yellow); }
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: rgba(255,255,255,0.82);
+    max-width: 520px;
+    margin: 0 auto 34px;
+    font-weight: 500;
+  }
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    margin-bottom: 46px;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--red);
+    color: var(--white);
+    padding: 16px 32px;
+    border-radius: var(--radius);
+    font-weight: 800;
+    font-size: 1.1rem;
+    font-family: var(--font-display);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: transparent;
+    color: var(--white);
+    padding: 15px 30px;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 1rem;
+    font-family: var(--font-display);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    border: 2px solid rgba(255,255,255,0.45);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--white); background: rgba(255,255,255,0.07); }
+
+  .trust-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    position: relative;
+  }
+  .trust-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.88);
+  }
+  .trust-badge .dot {
+    width: 30px;
+    height: 30px;
+    background: var(--yellow);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .trust-badge .dot svg { display: block; }
+
+  /* ===== SECTION SHARED ===== */
+  section { padding: 70px 20px; }
+  .container { max-width: 1060px; margin: 0 auto; }
+  .section-label {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.1;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-subtitle {
+    color: var(--text-muted);
+    max-width: 560px;
+    font-size: 1rem;
+    margin-bottom: 48px;
+  }
+
+  /* ===== SERVICES ===== */
+  .services { background: var(--off-white); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .service-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px 26px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--yellow);
+    transition: box-shadow 0.2s, transform 0.15s;
+  }
+  .service-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .service-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--navy);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .service-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--navy);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .service-card p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.55; }
+
+  /* ===== ABOUT ===== */
+  .about { background: var(--white); }
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  @media (max-width: 700px) { .about-inner { grid-template-columns: 1fr; } }
+  .about-img-block {
+    background: var(--navy);
+    border-radius: var(--radius);
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-img-block .placeholder-icon {
+    opacity: 0.12;
+  }
+  .about-img-block .photo-label {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: var(--red);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1rem;
+    text-align: center;
+    padding: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .about-stat-row {
+    display: flex;
+    gap: 28px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+  .about-stat { text-align: left; }
+  .about-stat .num {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .about-stat .num span { color: var(--red); }
+  .about-stat .lbl { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+  .about p { color: var(--text-muted); line-height: 1.7; margin-bottom: 16px; }
+
+  /* ===== REVIEWS ===== */
+  .reviews { background: var(--off-white); }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .review-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+  }
+  .stars { color: var(--yellow); font-size: 1.1rem; margin-bottom: 14px; letter-spacing: 2px; }
+  .review-card blockquote {
+    font-size: 0.95rem;
+    color: var(--text);
+    line-height: 1.65;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+  .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .reviewer-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: var(--yellow);
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .reviewer-name { font-weight: 700; font-size: 0.9rem; color: var(--navy); }
+  .reviewer-location { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* ===== AREAS ===== */
+  .areas { background: var(--navy); }
+  .areas .section-title { color: var(--white); }
+  .areas .section-subtitle { color: rgba(255,255,255,0.65); }
+  .areas .section-label { color: var(--yellow); }
+  .areas-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .area-tag {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--white);
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .area-tag .pin { color: var(--yellow); }
+
+  /* ===== CTA BAND ===== */
+  .cta-band {
+    background: var(--red);
+    padding: 60px 20px;
+    text-align: center;
+  }
+  .cta-band h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    color: var(--white);
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+  .cta-band p {
+    color: rgba(255,255,255,0.88);
+    font-size: 1rem;
+    margin-bottom: 32px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cta-band .btn-white {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white);
+    color: var(--red);
+    padding: 18px 38px;
+    border-radius: var(--radius);
+    font-weight: 800;
+    font-size: 1.15rem;
+    font-family: var(--font-display);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .cta-band .btn-white:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(0,0,0,0.2); }
+
+  /* ===== CONTACT ===== */
+  .contact { background: var(--white); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: start;
+  }
+  @media (max-width: 700px) { .contact-grid { grid-template-columns: 1fr; } }
+  .contact-info-block { }
+  .contact-phone-big {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--red);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    margin: 20px 0 8px;
+  }
+  .contact-phone-big:hover { color: var(--red-dark); }
+  .contact-detail {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 28px;
+  }
+
+  .map-placeholder {
+    background: var(--light-grey);
+    border-radius: var(--radius);
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+    border: 2px dashed #ddd;
+    margin-top: 20px;
+    text-align: center;
+    padding: 20px;
+  }
+
+  /* Contact form */
+  .contact-form { }
+  .form-row { margin-bottom: 16px; }
+  .form-row label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .form-row input,
+  .form-row textarea,
+  .form-row select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #ddd;
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-row input:focus,
+  .form-row textarea:focus,
+  .form-row select:focus { border-color: var(--navy); }
+  .form-row textarea { height: 110px; resize: vertical; }
+  .form-submit {
+    width: 100%;
+    background: var(--navy);
+    color: var(--white);
+    padding: 15px;
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .form-submit:hover { background: #0a192e; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #060f1e;
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 0.82rem;
+  }
+  footer strong { color: var(--white); }
+
+  /* ===== MOBILE STICKY CALL ===== */
+  .mobile-call-bar {
+    display: none;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--red);
+    z-index: 200;
+    padding: 0;
+  }
+  .mobile-call-bar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--white);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 16px;
+  }
+  @media (max-width: 768px) {
+    .mobile-call-bar { display: block; }
+    body { padding-bottom: 60px; }
+  }
+
+  /* ===== DIVIDER ===== */
+  .yellow-line {
+    height: 4px;
+    background: var(--yellow);
+    width: 60px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <a href="#" class="topbar-logo">George <span>The Plumber</span></a>
+  <a href="tel:01159001234" class="topbar-phone">
+    <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+    0115 900 1234
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="white"><circle cx="5" cy="5" r="5"/></svg>
+      Available Now – 24/7 Emergency Response
+    </div>
+    <h1>24/7 Emergency Plumber<br>in <span>Nottingham</span></h1>
+    <p class="hero-sub">Fast, Reliable &amp; Fully Qualified Plumbing Services. No call-out fee on first assessment.</p>
+    <div class="hero-ctas">
+      <a href="tel:01159001234" class="btn-primary">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        Call Now – 0115 900 1234
+      </a>
+      <a href="#contact" class="btn-secondary">Request a Quote</a>
+    </div>
+    <div class="trust-badges">
+      <div class="trust-badge">
+        <div class="dot">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#0D1F3C" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        Same-Day Service
+      </div>
+      <div class="trust-badge">
+        <div class="dot">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#0D1F3C" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        Licensed &amp; Insured
+      </div>
+      <div class="trust-badge">
+        <div class="dot">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#0D1F3C" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+        </div>
+        10+ Years Experience
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <span class="section-label">What We Do</span>
+    <h2 class="section-title">Plumbing Services<br>You Can Count On</h2>
+    <p class="section-subtitle">From burst pipes to bathroom fits, George handles it all — fast, clean, and done right first time.</p>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#F5B800" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        </div>
+        <h3>Emergency Plumbing</h3>
+        <p>Burst pipes, flooding, or loss of water supply — George responds fast, day or night, with no extra charge for call-outs.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#F5B800" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </div>
+        <h3>Drain Unblocking</h3>
+        <p>Slow drains, backed-up sinks, or blocked toilets cleared quickly using professional-grade equipment.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#F5B800" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
+        </div>
+        <h3>Boiler Repairs</h3>
+        <p>Gas Safe registered and experienced across all major boiler brands. No heat or hot water? We'll get you sorted the same day.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#F5B800" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+        <h3>Leak Detection</h3>
+        <p>Hidden leaks cost money and cause damage. Using modern detection tools, George finds the source without unnecessary disruption.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#F5B800" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        </div>
+        <h3>Bathroom Installations</h3>
+        <p>Full bathroom refits, shower installations, and suite upgrades. Fully managed, clean-finished, and built to last.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#F5B800" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </div>
+        <h3>General Plumbing Maintenance</h3>
+        <p>Tap repairs, pipe lagging, radiator bleeding, pressure checks — all the smaller jobs that keep your home running smoothly.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-img-block">
+        <svg class="placeholder-icon" width="140" height="140" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="0.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        <div class="photo-label">📸 Add George's Photo Here</div>
+      </div>
+      <div>
+        <span class="section-label">About George</span>
+        <h2 class="section-title">Nottingham's Trusted Local Plumber</h2>
+        <div class="yellow-line"></div>
+        <p>George is a fully qualified, Gas Safe registered plumber with over a decade of experience serving Nottingham and the surrounding areas. He's built his reputation on being reliable, transparent, and getting the job done right — without unnecessary upselling or hidden costs.</p>
+        <p>Whether it's a late-night emergency or a planned bathroom renovation, George treats every job — big or small — with the same care and professionalism. When you call George, you get George. No call centres, no subcontractors.</p>
+        <div class="about-stat-row">
+          <div class="about-stat">
+            <div class="num">10<span>+</span></div>
+            <div class="lbl">Years Experience</div>
+          </div>
+          <div class="about-stat">
+            <div class="num">500<span>+</span></div>
+            <div class="lbl">Jobs Completed</div>
+          </div>
+          <div class="about-stat">
+            <div class="num">5<span>★</span></div>
+            <div class="lbl">Average Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <span class="section-label">Customer Reviews</span>
+    <h2 class="section-title">What Our Customers Say</h2>
+    <p class="section-subtitle">Don't take our word for it — here's what people across Nottingham have to say.</p>
+    <div class="reviews-grid">
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"George came out within the hour on a Sunday evening after our pipe burst under the kitchen sink. He was calm, professional, and had it sorted without any fuss. Absolute lifesaver. Will be using him for everything from now on."</blockquote>
+        <div class="reviewer">
+          <div class="reviewer-avatar">SH</div>
+          <div>
+            <div class="reviewer-name">Sarah H.</div>
+            <div class="reviewer-location">West Bridgford</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Really impressed. Called George about a blocked drain and he was round the same morning. Explained everything clearly, didn't overcharge, and even tidied up after himself. Exactly the kind of tradesperson you want."</blockquote>
+        <div class="reviewer">
+          <div class="reviewer-avatar">MT</div>
+          <div>
+            <div class="reviewer-name">Mark T.</div>
+            <div class="reviewer-location">Beeston</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"George fitted our new bathroom from start to finish. The quality of work was excellent and he kept us updated at every stage. Finished on time and within budget. We'd recommend him to anyone in Nottingham."</blockquote>
+        <div class="reviewer">
+          <div class="reviewer-avatar">JK</div>
+          <div>
+            <div class="reviewer-name">Julie &amp; Kevin R.</div>
+            <div class="reviewer-location">Arnold</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AREAS -->
+<section class="areas" id="areas">
+  <div class="container">
+    <span class="section-label">Coverage Area</span>
+    <h2 class="section-title">Areas We Cover</h2>
+    <p class="section-subtitle">Based in Nottingham, George covers the city and all surrounding areas. Not sure if we cover you? Just call.</p>
+    <div class="areas-grid">
+      <div class="area-tag"><span class="pin">📍</span> Nottingham City Centre</div>
+      <div class="area-tag"><span class="pin">📍</span> West Bridgford</div>
+      <div class="area-tag"><span class="pin">📍</span> Beeston</div>
+      <div class="area-tag"><span class="pin">📍</span> Arnold</div>
+      <div class="area-tag"><span class="pin">📍</span> Mapperley</div>
+      <div class="area-tag"><span class="pin">📍</span> Carlton</div>
+      <div class="area-tag"><span class="pin">📍</span> Hucknall</div>
+      <div class="area-tag"><span class="pin">📍</span> Radcliffe on Trent</div>
+      <div class="area-tag"><span class="pin">📍</span> Long Eaton</div>
+      <div class="area-tag"><span class="pin">📍</span> Gedling</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div class="container">
+    <h2>Plumbing Emergency?<br>Don't Wait — Call Now.</h2>
+    <p>George is available 24 hours a day, 7 days a week. The sooner you call, the sooner it's fixed.</p>
+    <a href="tel:01159001234" class="btn-white">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+      0115 900 1234
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <span class="section-label">Get In Touch</span>
+    <h2 class="section-title">Contact George</h2>
+    <div class="contact-grid">
+
+      <div class="contact-info-block">
+        <p style="color:var(--text-muted);margin-bottom:8px;">For emergencies, always call directly — it's the fastest way to get help.</p>
+        <a href="tel:01159001234" class="contact-phone-big">0115 900 1234</a>
+        <p class="contact-detail">Available 24/7 · Nottingham &amp; surrounding areas</p>
+        <div style="margin-bottom:10px;">
+          <div style="font-weight:600;font-size:0.85rem;color:var(--navy);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">Hours</div>
+          <div style="color:var(--text-muted);font-size:0.92rem;">Monday – Sunday: 24 Hours<br>Emergency line always open</div>
+        </div>
+        <div class="map-placeholder">
+          <svg width="36" height="36" fill="none" viewBox="0 0 24 24" stroke="#aaa" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>Google Maps embed goes here<br><small>Replace with your Google Maps iframe</small></span>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="e.g. John Smith" required>
+          </div>
+          <div class="form-row">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="e.g. 07911 123456" required>
+          </div>
+          <div class="form-row">
+            <label for="service">Service Required</label>
+            <select id="service">
+              <option value="">Select a service...</option>
+              <option>Emergency Plumbing</option>
+              <option>Drain Unblocking</option>
+              <option>Boiler Repair</option>
+              <option>Leak Detection</option>
+              <option>Bathroom Installation</option>
+              <option>General Maintenance</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="message">Brief Description</label>
+            <textarea id="message" placeholder="Describe the issue briefly..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Request</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2025 <strong>George The Plumber</strong> · Nottingham, UK · All Rights Reserved</p>
+  <p style="margin-top:6px;">Gas Safe Registered · Fully Insured · 24/7 Emergency Plumbing</p>
+</footer>
+
+<!-- MOBILE STICKY CALL BAR -->
+<div class="mobile-call-bar">
+  <a href="tel:01159001234">
+    <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+    Call Now – 0115 900 1234
+  </a>
+</div>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  btn.textContent = 'Request Sent ✓';
+  btn.style.background = '#1a7a3c';
+  setTimeout(() => {
+    btn.textContent = 'Send Request';
+    btn.style.background = '';
+    e.target.reset();
+  }, 3500);
+}
+</script>
+
+</body>
+</html>
